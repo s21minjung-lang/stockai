@@ -11,6 +11,8 @@ const mongoose = require('mongoose');
 const tradeRoutes = require('./routes/trades');
 const aiRoutes = require('./routes/ai');
 const portfolioRoutes = require('./routes/portfolio');
+const newsRoutes = require('./routes/news');
+
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -45,7 +47,6 @@ mongoose.connect(process.env.MONGODB_URI)
 app.use('/api/trades', tradeRoutes);        // 거래 기록 CRUD
 app.use('/api/ai', aiRoutes);              // AI 추천 & 채팅
 app.use('/api/portfolio', portfolioRoutes); // 포트폴리오 통계
-
 // ── 헬스체크 ──────────────────────────────────
 app.get('/health', (req, res) => {
   res.json({
